@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <title>Jayasri M – Mobile Application Developer</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310241E'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' font-family='Georgia,serif' text-anchor='middle' fill='%23FF7A45'%3EJM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -18,14 +20,15 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1512;--panel:#14251F;--ink:#E8F3EE;--muted:#9BB5AB;--line:#223B33;--ac:#FF8A5C;--teal:#3FD0C9;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0B1512;--panel:#14251F;--ink:#E8F3EE;--muted:#9BB5AB;--line:#223B33;--ac:#FF8A5C;--teal:#3FD0C9;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
 h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.12}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:6px;gap:12px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px;gap:12px}
 .brand{font:400 1.2rem var(--head);text-decoration:none}
 .nav{display:flex;gap:6px;align-items:center;overflow-x:auto}
 .nav a,.nav button{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);background:none;border:0;cursor:pointer;white-space:nowrap;font-family:inherit}
@@ -47,7 +50,7 @@ h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.12}
 .d1{animation-delay:.15s}.d2{animation-delay:.3s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 
-.stage{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 92px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .blob{position:absolute;width:min(430px,90%);aspect-ratio:1;border-radius:50%;background:var(--bgc,var(--teal));opacity:.3;transition:background .8s ease}
 .stage[data-k=wind]{--bgc:#FF7A45}.stage[data-k=fin]{--bgc:#F2C14E}.stage[data-k=prog]{--bgc:#8FB9AC}
 .scale{position:relative;z-index:1}
@@ -108,6 +111,40 @@ h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.12}
 .end .btn.p{background:#FF7A45;border-color:#FF7A45;color:#10241E}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
 
+/* intro */
+.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+#top .step h1,#top h1{font-size:clamp(2.5rem,5.6vw,4.3rem)}
+.pill{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:7px 15px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:800;font-size:.85rem;margin-bottom:24px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#1FBF75;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,191,117,.6)}100%{box-shadow:0 0 0 10px rgba(31,191,117,0)}}
+.mk{background:linear-gradient(var(--ac),var(--ac)) 0 94%/0 .14em no-repeat;animation:mark .9s .9s ease forwards}
+@keyframes mark{to{background-size:100% .14em}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.stats b{display:block;font:400 2.1rem/1 var(--head);color:var(--ac)}
+.stats span{color:var(--muted);font-size:.88rem}
+.mq{overflow:hidden;margin-top:30px;max-width:34em;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:10px;width:max-content;animation:mq 28s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{white-space:nowrap;padding:6px 15px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:600;font-size:.88rem;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mk{background-size:100% .14em!important}}
+/* extra motion */
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--ac);z-index:11}
+.hw{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--w)*70ms + .1s)}
+.phone{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+.blob{animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.js .rv.in.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.js .rv.in.card:hover{transform:translateY(-6px);box-shadow:0 18px 32px -16px rgba(16,36,30,.35)}
+.sc.on>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.sc.on>:nth-child(2){animation-delay:.07s}.sc.on>:nth-child(3){animation-delay:.14s}.sc.on>:nth-child(4){animation-delay:.21s}.sc.on>:nth-child(5){animation-delay:.28s}.sc.on>:nth-child(6){animation-delay:.35s}.sc.on>:nth-child(7){animation-delay:.42s}.sc.on>:nth-child(8){animation-delay:.49s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.end .btn.p{animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,122,69,0)}}
 @media (max-width:880px){
   .split{grid-template-columns:1fr}.stage{display:none}
   .step{min-height:0;padding:44px 0 12px}
@@ -127,9 +164,12 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
 <div class="wrap split">
   <div class="story">
     <section class="step" id="top" data-k="home">
-      <h1 class="rise">Hi, I’m Jayasri. I turn business data into mobile apps people can act on.</h1>
-      <p class="lead rise d1">Application Developer at DBQuest Business Solutions in Pollachi, building with React Native and Java Spring Boot.</p>
-      <div class="cta rise d2"><a class="btn p" href="#apps">See the apps</a><a class="btn" href="mailto:jayasri.mv7@gmail.com">Email me</a></div>
+      <div class="pill rise"><i></i>Application Developer at DBQuest Business Solutions</div>
+      <h1 class="rise d1">Hi, I’m Jayasri. I turn business data into <span class="mk">mobile apps</span> people can act on.</h1>
+      <p class="lead rise d2">I design and build full-stack apps with React Native, Java Spring Boot, and SQL, from the database query to the screen in your hand.</p>
+      <div class="cta rise d3"><a class="btn p" href="#apps">See the apps</a><a class="btn" href="mailto:jayasri.mv7@gmail.com">Email me</a></div>
+      <div class="stats rise d4"><div><b>3</b><span>apps built or modernized</span></div><div><b>8.7</b><span>CGPA in my MCA</span></div><div><b>2025</b><span>joined DBQuest</span></div></div>
+      <div class="mq rise d4" aria-hidden="true"><div><span>React Native</span><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>SQL</span><span>MySQL</span><span>AWS</span><span>Git</span><span>React Native</span><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>SQL</span><span>MySQL</span><span>AWS</span><span>Git</span></div></div>
       <div class="inline-phone" data-k="home"></div>
     </section>
     <section class="step" id="apps" data-k="wind">
@@ -238,6 +278,41 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
     es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.k);});
   },{rootMargin:'-42% 0px -42% 0px'});
   [].forEach.call(document.querySelectorAll('.step'),function(s){io.observe(s);});
+  var bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
+  addEventListener('scroll',function(){var hh=r.scrollHeight-innerHeight;bar.style.width=(hh>0?scrollY/hh*100:0)+'%';},{passive:true});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var h1=document.querySelector('.step h1');
+  if(h1){
+    var wi=0;h1.classList.remove('rise');
+    (function split(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var fr=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(t){
+            if(!t)return;
+            if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(' '));}
+            else{var s=document.createElement('span');s.className='hw';s.style.setProperty('--w',wi++);s.textContent=t;fr.appendChild(s);}
+          });
+          node.replaceChild(fr,n);
+        }else if(n.nodeType===1){split(n);}
+      });
+    })(h1);
+  }
+  r.classList.add('js');
+  var rio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var t=e.target;t.classList.add('in');rio.unobserve(t);setTimeout(function(){t.style.transitionDelay='';},1000);}
+  });},{threshold:.15});
+  [].forEach.call(document.querySelectorAll('.step:not(#top)>*:not(.inline-phone),.band h2,.card,.end'),function(el,i){
+    el.classList.add('rv');el.style.transitionDelay=((i%4)*80)+'ms';rio.observe(el);
+  });
+  [].forEach.call(document.querySelectorAll('.big'),function(el){
+    var t=parseFloat(el.textContent),s=null;
+    var co=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return;co.disconnect();
+      (function step(ts){if(!s)s=ts;var k=Math.min((ts-s)/1200,1);el.textContent=(t*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(step);})(performance.now());
+    });
+    co.observe(el);
+  });
 })();
 </script>
 </body>
