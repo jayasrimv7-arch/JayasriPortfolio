@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jayasri M – Mobile Application Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9F1EE;--panel:#FFFFFF;--ink:#10241E;--muted:#4F665E;--line:#CBDAD3;--ac:#E8541F;--teal:#0E8A86;
+  --pa:#0E8A86;--pb:#FF7A45;--pi:#10241E;--pm:#6B7F77;--pl:#E6EFEB;
+  --head:'Young Serif',Georgia,serif;--body:'Manrope','Segoe UI',Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1512;--panel:#14251F;--ink:#E8F3EE;--muted:#9BB5AB;--line:#223B33;--ac:#FF8A5C;--teal:#3FD0C9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1512;--panel:#14251F;--ink:#E8F3EE;--muted:#9BB5AB;--line:#223B33;--ac:#FF8A5C;--teal:#3FD0C9;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.12}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:6px;gap:12px}
+.brand{font:400 1.2rem var(--head);text-decoration:none}
+.nav{display:flex;gap:6px;align-items:center;overflow-x:auto}
+.nav a,.nav button{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);background:none;border:0;cursor:pointer;white-space:nowrap;font-family:inherit}
+.nav a:hover,.nav button:hover{background:var(--line);color:var(--ink)}
+
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.step h1{font-size:clamp(2.4rem,5.4vw,4rem);letter-spacing:-.01em}
+.step h2{font-size:clamp(1.9rem,3.8vw,2.7rem);margin-bottom:14px}
+.step p,.step ul{max-width:32em;margin:0 0 14px;color:var(--muted)}
+.step ul{padding-left:20px}.step li{margin-bottom:6px}
+.step .lead{font-size:1.15rem;margin-top:20px}
+.stk{font-size:.9rem;font-weight:600;color:var(--teal)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-3px)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+.stage{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.blob{position:absolute;width:min(430px,90%);aspect-ratio:1;border-radius:50%;background:var(--bgc,var(--teal));opacity:.3;transition:background .8s ease}
+.stage[data-k=wind]{--bgc:#FF7A45}.stage[data-k=fin]{--bgc:#F2C14E}.stage[data-k=prog]{--bgc:#8FB9AC}
+.scale{position:relative;z-index:1}
+.stage[data-k=wind] .phone{--r:-4deg}.stage[data-k=fin] .phone{--r:3deg}.stage[data-k=prog] .phone{--r:-2deg}
+.note{position:relative;z-index:1;margin:14px 0 0;font-size:.82rem;color:var(--muted)}
+@media (max-height:720px){.scale{transform:scale(.82)}}
+
+.phone{position:relative;width:272px;height:552px;border-radius:42px;background:#fff;border:10px solid #10241E;box-shadow:0 30px 60px -22px rgba(16,36,30,.5);overflow:hidden;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);color:var(--pi);font:600 12px/1.4 var(--body)}
+.notch{position:absolute;top:0;left:50%;width:84px;height:20px;margin-left:-42px;background:#10241E;border-radius:0 0 14px 14px;z-index:2}
+.sc{position:absolute;inset:0;padding:36px 14px 14px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.sc.on{opacity:1;transform:none}
+.ttl{font:400 21px/1.1 var(--head)}
+.sm{color:var(--pm);font-weight:400}
+.hd{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pb);display:grid;place-items:center;font:400 18px var(--head)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl{padding:12px;border-radius:14px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.tl small{font-weight:400;opacity:.85}
+.tl.a{background:var(--pa)}.tl.b{background:var(--pi)}.tl.c{background:var(--pb);color:var(--pi)}.tl.d{background:#8FB9AC;color:var(--pi)}
+.info{background:var(--pl);border-radius:14px;padding:10px 12px}
+.seg{display:flex;background:var(--pl);border-radius:10px;padding:3px}
+.seg span{flex:1;text-align:center;padding:5px;border-radius:8px;color:var(--pm)}
+.seg .act{background:#fff;color:var(--pi);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.search{border:1px solid var(--pl);border-radius:10px;padding:7px 10px;color:var(--pm);font-weight:400}
+.chart{display:flex;align-items:flex-end;gap:7px;height:118px;padding:10px;border-radius:14px;background:var(--pl)}
+.bar{flex:1;height:var(--h);border-radius:5px 5px 0 0;background:var(--pa);transform-origin:bottom;transform:scaleY(0)}
+.bar:nth-child(6){background:var(--pb)}
+.on .bar{animation:gy .8s ease forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes gy{to{transform:scaleY(1)}}
+.r2{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;background:var(--pl)}
+.r2.s{margin-left:14px;background:#fff;border:1px solid var(--pl)}
+.stp{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--pl)}
+.stp i{width:20px;height:20px;border-radius:50%;background:var(--pa);display:grid;place-items:center;color:#fff;font-size:10px;font-style:normal}
+.stp em{margin-left:auto;font-style:normal;font-size:10px;color:var(--pm)}
+.stp.cur{background:#FFE9DF;outline:2px solid var(--pb)}.stp.cur i{background:var(--pb)}
+.stp.todo i{background:#C3D3CC}
+.task{padding:10px 12px;border-radius:12px;background:var(--pl)}
+.prog{height:7px;border-radius:5px;background:#CFDED7;margin-top:7px;overflow:hidden}
+.prog u{display:block;height:100%;width:var(--w);background:var(--pa);border-radius:5px;transform-origin:left;transform:scaleX(0)}
+.on .prog u{animation:gx .9s ease forwards}
+@keyframes gx{to{transform:scaleX(1)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:#fff;border:1px solid var(--pl);border-radius:999px;padding:3px 10px}
+.inline-phone{display:none}
+
+.band{padding:72px 0 8px;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p,.card li{color:var(--muted);margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}
+.card b{color:var(--ink)}
+.big{font:400 2.2rem var(--head);color:var(--ac);line-height:1}
+.end{margin:72px 0 0;background:var(--ink);color:var(--bg);border-radius:28px;padding:56px 28px;text-align:center}
+.end h2{font-size:clamp(1.8rem,4.4vw,3rem);margin-bottom:12px}
+.end p{opacity:.8;margin:0 auto 24px;max-width:30em}
+.end .btn{border-color:var(--bg);color:var(--bg)}
+.end .btn.p{background:#FF7A45;border-color:#FF7A45;color:#10241E}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
+
+@media (max-width:880px){
+  .split{grid-template-columns:1fr}.stage{display:none}
+  .step{min-height:0;padding:44px 0 12px}
+  .inline-phone{display:flex;justify-content:center;margin:26px 0 20px;--r:-2deg}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bar{transform:none!important}.prog u{transform:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Jayasri M</a>
+  <nav class="nav" aria-label="Sections"><a href="#apps">Apps</a><a href="#stack">Stack</a><a href="#path">Path</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark theme">Light / dark</button></nav>
+</div></header>
+
+<main>
+<div class="wrap split">
+  <div class="story">
+    <section class="step" id="top" data-k="home">
+      <h1 class="rise">Hi, I’m Jayasri. I turn business data into mobile apps people can act on.</h1>
+      <p class="lead rise d1">Application Developer at DBQuest Business Solutions in Pollachi, building with React Native and Java Spring Boot.</p>
+      <div class="cta rise d2"><a class="btn p" href="#apps">See the apps</a><a class="btn" href="mailto:jayasri.mv7@gmail.com">Email me</a></div>
+      <div class="inline-phone" data-k="home"></div>
+    </section>
+    <section class="step" id="apps" data-k="wind">
+      <h2>Wind energy monitoring</h2>
+      <p>A full-stack mobile app that gives stakeholders real-time visibility into windmill power allocation (kWhr) through interactive, drill-down dashboards.</p>
+      <ul>
+        <li>Customer-wise and period-wise dynamic charts.</li>
+        <li>Expandable tables with search, filter, and sort.</li>
+        <li>REST APIs that aggregate data, calculate totals, and cut manual reporting.</li>
+      </ul>
+      <p class="stk">React Native, Google Charts, WebView, Axios, Expo, Java, Spring Boot, SQL Server / MySQL</p>
+      <div class="inline-phone" data-k="wind"></div>
+    </section>
+    <section class="step" data-k="fin">
+      <h2>Finance mobile app</h2>
+      <p>A finance system that follows the whole procurement cycle, wired to backend REST APIs.</p>
+      <ul>
+        <li>Purchase requests, purchase orders, receipts, invoices, and payable ledgers.</li>
+        <li>Optimized SQL queries for accurate, structured financial views.</li>
+      </ul>
+      <p class="stk">React Native, Axios, Expo, Java, Spring Boot, REST APIs, SQL</p>
+      <div class="inline-phone" data-k="fin"></div>
+    </section>
+    <section class="step" data-k="prog">
+      <h2>Project progress monitoring</h2>
+      <p>My internship project: helping move a PowerBuilder desktop system for Windows into a mobile app that distributed teams can reach.</p>
+      <ul>
+        <li>Task management, project tracking, resource allocation, and reporting.</li>
+        <li>My first full-cycle experience, from requirements to delivery.</li>
+      </ul>
+      <p class="stk">React Native, MS SQL Server</p>
+      <div class="inline-phone" data-k="prog"></div>
+    </section>
+  </div>
+  <aside class="stage" id="stage" data-k="home" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="scale" id="phone"></div>
+    <p class="note">Illustrative screens, not real data.</p>
+  </aside>
+</div>
+
+<div class="wrap">
+  <section class="band" id="stack">
+    <h2>The stack, layer by layer</h2>
+    <div class="cols">
+      <div class="card"><h3>Screens</h3><p>React Native, React JS, JavaScript, Expo, Google Charts</p></div>
+      <div class="card"><h3>APIs</h3><p>Java, Spring Boot, REST API design, Axios, Postman</p></div>
+      <div class="card"><h3>Data</h3><p>MySQL, MS SQL Server, query optimization</p></div>
+      <div class="card"><h3>Tools and cloud</h3><p>AWS fundamentals, Git, Visual Studio Code, Eclipse, Expo Go</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <h2>Where I have been</h2>
+    <div class="cols">
+      <div class="card"><h3>Experience</h3><ul><li><b>Application Developer</b>, DBQuest Business Solutions, Jan 2025 to now</li><li><b>Intern</b>, Project Progress Monitoring, DBQuest Business Solutions</li></ul></div>
+      <div class="card"><h3>Education</h3><p><span class="big">8.7</span> CGPA</p><p><b>MCA</b>, Dr. Mahalingam College of Engineering and Technology, 2023–2025</p><p><span class="big">8.3</span> CGPA</p><p><b>B.Sc. Computer Science</b>, Sree Saraswathi Thyagaraja College, 2020–2023</p></div>
+      <div class="card"><h3>Certifications</h3><ul><li>Cloud Computing, NPTEL (2022)</li><li>Java Programming, Great Learning (2023)</li><li>Developer Virtual Experience Program, Accenture (2023)</li></ul></div>
+      <div class="card"><h3>Workshops</h3><ul><li>Hands-on session on machine learning development</li><li>Deploying a React application using GitHub</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="end">
+      <h2>Let’s build something useful.</h2>
+      <p>I’m open to application development roles. Write or call and we can talk it through.</p>
+      <div class="cta" style="justify-content:center"><a class="btn p" href="mailto:jayasri.mv7@gmail.com">jayasri.mv7@gmail.com</a><a class="btn" href="tel:+917397631963">+91 73976 31963</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>© Jayasri M, Pollachi, Tamil Nadu</footer>
+
+<script>
+(function(){
+  var r=document.documentElement;
+  document.getElementById('theme').onclick=function(){
+    var d=r.getAttribute('data-theme')==='dark'||(r.getAttribute('data-theme')!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme',d?'light':'dark');
+  };
+  var bars=[45,70,55,85,60,95,75].map(function(h,i){return '<i class="bar" style="--h:'+h+'%;--i:'+i+'"></i>';}).join('');
+  var S={
+    home:'<div class="hd"><div class="av">J</div><div><div class="ttl">Jayasri M</div><div class="sm">Application Developer</div></div></div>'+
+      '<div class="tiles"><div class="tl a"><b>Mobile</b><small>React Native</small></div><div class="tl b"><b>API</b><small>Spring Boot</small></div><div class="tl c"><b>Data</b><small>MySQL, SQL Server</small></div><div class="tl d"><b>Cloud</b><small>AWS fundamentals</small></div></div>'+
+      '<div class="info"><div class="sm">Currently at</div><b>DBQuest Business Solutions</b></div>',
+    wind:'<div class="ttl">Wind energy</div><div class="seg"><span>Customer-wise</span><span class="act">Period-wise</span></div><div class="search">Search customer</div>'+
+      '<div class="chart">'+bars+'</div><div class="sm">Power allocation (kWhr)</div>'+
+      '<div class="r2"><span>Customer A</span><span>▸</span></div><div class="r2"><span>Customer B</span><span>▾</span></div><div class="r2 s"><span>Period 1</span><span class="sm">kWhr</span></div><div class="r2 s"><span>Period 2</span><span class="sm">kWhr</span></div>',
+    fin:'<div class="ttl">Procurement</div><div class="sm">Follow a purchase from request to ledger</div>'+
+      '<div class="stp"><i>✓</i>Purchase request<em>Done</em></div><div class="stp"><i>✓</i>Purchase order<em>Done</em></div><div class="stp"><i>✓</i>Receipt<em>Done</em></div><div class="stp cur"><i>4</i>Invoice<em>In review</em></div><div class="stp todo"><i></i>Payable ledger<em>Next</em></div>',
+    prog:'<div class="ttl">Project tracker</div><div class="seg"><span class="act">Tasks</span><span>Resources</span><span>Reports</span></div>'+
+      '<div class="task"><b>Task management</b><div class="prog"><u style="--w:85%"></u></div></div><div class="task"><b>Project tracking</b><div class="prog"><u style="--w:62%"></u></div></div><div class="task"><b>Resource allocation</b><div class="prog"><u style="--w:40%"></u></div></div>'+
+      '<div class="chips"><span>Mobile</span><span>SQL Server</span><span>Reports</span></div>'
+  };
+  var keys=Object.keys(S);
+  document.getElementById('phone').innerHTML='<div class="phone"><i class="notch"></i>'+keys.map(function(k,i){return '<div class="sc'+(i?'':' on')+'" data-k="'+k+'">'+S[k]+'</div>';}).join('')+'</div>';
+  [].forEach.call(document.querySelectorAll('.inline-phone'),function(el){
+    el.innerHTML='<div class="phone"><i class="notch"></i><div class="sc on">'+S[el.dataset.k]+'</div></div>';
+  });
+  var stage=document.getElementById('stage');
+  function show(k){
+    stage.dataset.k=k;
+    [].forEach.call(stage.querySelectorAll('.sc'),function(s){s.classList.toggle('on',s.dataset.k===k);});
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.k);});
+  },{rootMargin:'-42% 0px -42% 0px'});
+  [].forEach.call(document.querySelectorAll('.step'),function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
