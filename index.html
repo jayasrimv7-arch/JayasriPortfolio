@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="shortcut icon" href="logo.png">
+<link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <title>Jayasri M – Mobile Application Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,7 +113,11 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
 /* active nav */
 .nav{position:relative}
 .nav a{transition:background .25s ease,color .25s ease}
-.nav a.active,.nav a.active:hover{background:var(--ink);color:var(--bg)}
+.nav a.active,.nav a.active:hover{background:transparent;color:var(--ac);font-weight:800;box-shadow:inset 0 -3px 0 var(--ac);border-radius:4px}
+.step h2,.band h2{position:relative;width:fit-content}
+.step h2::after,.band h2::after{content:"";position:absolute;left:0;bottom:-7px;height:4px;width:0;border-radius:2px;background:var(--ac);transition:width .5s ease}
+.step h2.hl,.band h2.hl{color:var(--ac)}
+.step h2.hl::after,.band h2.hl::after{width:100%}
 /* intro */
 .d3{animation-delay:.45s}.d4{animation-delay:.6s}
 #top .step h1,#top h1{font-size:clamp(2.5rem,5.6vw,4.3rem)}
@@ -250,6 +253,19 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
 <script>
 (function(){
   var r=document.documentElement;
+  (function(){
+    var names=['logo.png','logo.jpg','logo.jpeg','logo.svg','logo.ico','logo.webp','Logo.png','Logo.jpg','Logo.jpeg','Logo.svg','LOGO.png','LOGO.jpg','favicon.png','favicon.ico'],i=0;
+    var l=document.querySelector('link[rel="icon"]');
+    var fb="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310241E'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' font-family='Georgia,serif' text-anchor='middle' fill='%23FF7A45'%3EJM%3C/text%3E%3C/svg%3E";
+    if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l);}
+    function next(){
+      if(i>=names.length){l.removeAttribute('type');l.href=fb;return;}
+      var n=names[i++],im=new Image();
+      im.onload=function(){l.removeAttribute('type');l.href=n;};
+      im.onerror=next;im.src=n;
+    }
+    next();
+  })();
   document.getElementById('theme').onclick=function(){
     var d=r.getAttribute('data-theme')==='dark'||(r.getAttribute('data-theme')!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
     r.setAttribute('data-theme',d?'light':'dark');
@@ -295,6 +311,9 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
       if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
     if(cur!==prev&&cur>=0){nav.scrollTo({left:links[cur].offsetLeft-24,behavior:'smooth'});}
+    var hs=[].slice.call(document.querySelectorAll('.step h2,.band h2')),ch=null;
+    hs.forEach(function(h){if(h.getBoundingClientRect().top<=innerHeight*.5)ch=h;});
+    hs.forEach(function(h){h.classList.toggle('hl',h===ch);});
     prev=cur;
   }
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
