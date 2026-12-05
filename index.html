@@ -152,19 +152,45 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 44px}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 .end .btn.p{animation:ring 2.6s ease-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,122,69,0)}}
-@media (max-width:880px){
+@media (max-width:880px),(max-height:520px){
   .split{grid-template-columns:1fr}.stage{display:none}
   .step{min-height:0;padding:44px 0 12px}
   .inline-phone{display:flex;justify-content:center;margin:26px 0 20px;--r:-2deg}
-  .brand{display:none}
 }
+/* responsive */
+body{overflow-wrap:break-word}
+.nav{min-width:0}
+.brand{white-space:nowrap}
+.btn{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.stage{height:calc(100dvh - 92px)}
+@media (min-width:1400px){.wrap{max-width:1240px}.step h2{font-size:3rem}}
+@media (max-height:800px){.scale{transform:scale(.9)}}
+@media (max-height:720px){.scale{transform:scale(.8)}}
+@media (max-height:640px){.scale{transform:scale(.68)}}
+@media (min-width:620px) and (max-width:880px){
+  .step{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:32px;align-content:center;align-items:center}
+  .step>*{grid-column:1}
+  .step>.inline-phone{grid-column:2;grid-row:1/span 12;margin:0;justify-self:center}
+  .pill{justify-self:start}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .top .wrap{padding-top:8px;padding-bottom:8px}
+  .brand{font-size:1rem}
+  .step{padding:36px 0 8px}
+  .stats{gap:12px 24px}.stats b{font-size:1.7rem}
+  .band{padding-top:52px}
+  .end{padding:40px 20px;border-radius:22px}
+  .cta .btn{flex:1 1 100%}
+}
+@media (pointer:coarse){.nav a,.nav button{padding:10px 14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bar{transform:none!important}.prog u{transform:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Jayasri M</a>
-  <nav class="nav" aria-label="Sections"><a href="#apps">Apps</a><a href="#stack">Stack</a><a href="#path">Path</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark theme">Light / dark</button></nav>
+  <nav class="nav" aria-label="Sections"><a href="#apps">Apps</a><a href="#stack">Stack</a><a href="#path">Path</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></nav>
 </div></header>
 
 <main>
